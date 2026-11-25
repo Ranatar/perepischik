@@ -1,0 +1,129 @@
+состояний 7 символов 498 переходов 763
+(таблица 26427 опущена)
+BF: Searching for optimal block size
+BF: Least compressed tape at step 4590 : 21753792722219352644
+BF: Optimal tape compression block size 1 tape size 9
+BF: Searching for optimal mult for block size 1
+BF: * 1 0.004461350615196769
+BF: * 2 0.0
+BF: * 3 0.0
+BF: Block Finder finished
+
+best_block_size: 1
+elapsed_time_us: 1794769
+least_compressed_loop: 4581
+least_compressed_tape_size_chain: 11
+least_compressed_tape_size_raw: 9
+best_compression_block_size: 1
+best_compression_tape_size: 9
+best_mult: 1
+best_chain_factor: 0.00446135039
+
+
+         Steps:                     Times Applied:
+Total:   0                                       0
+Outer:   N/A                                     0
+Prover:  N/A                                     0
+Macro:   0                                       0
+Chain:   0                                       0
+Rule:    0                                       0
+Rules proven: 0
+Iterated rules proven: 0
+Collatz rules: 0
+Failed proofs: 0
+Prover num past configs: 0
+Tape copies: 0
+Elapsed time: 0.00027871131896972656
+0^inf (0) A> 0^inf
+Num Nonzeros: 0
+Span: 1
+
+         Steps:                     Times Applied:
+Total:   418_943                            196000
+Outer:   N/A                                196000
+Prover:  N/A                                     0
+Macro:   416_414                            194790
+Chain:   2_529                                1210
+Rule:    0                                       0
+Rules proven: 0
+Iterated rules proven: 0
+Collatz rules: 0
+Failed proofs: 0
+Prover num past configs: 95_999
+Tape copies: 0
+Elapsed time: 15.20102047920227
+0^inf 1^1 (76) G> 374^1 392^1 359^1 333^1 477^1 10^1 107^1 59^1 49^2 62^1 0^inf
+Num Nonzeros: 13
+Span: 13
+
+         Steps:                     Times Applied:
+Total:   854_845                            400000
+Outer:   N/A                                400000
+Prover:  N/A                                     0
+Macro:   849_683                            397529
+Chain:   5_162                                2471
+Rule:    0                                       0
+Rules proven: 0
+Iterated rules proven: 0
+Collatz rules: 0
+Failed proofs: 0
+Prover num past configs: 99_997
+Tape copies: 0
+Elapsed time: 30.217575788497925
+0^inf 1^1 (79) G> 310^1 133^1 325^1 67^1 296^1 257^1 192^1 275^1 62^1 25^1 59^1 62^1 0^inf
+Num Nonzeros: 14
+Span: 14
+
+         Steps:                     Times Applied:
+Total:   1_256_585                          588000
+Outer:   N/A                                588000
+Prover:  N/A                                     0
+Macro:   1_248_869                          584335
+Chain:   7_716                                3665
+Rule:    0                                       0
+Rules proven: 0
+Iterated rules proven: 0
+Collatz rules: 0
+Failed proofs: 0
+Prover num past configs: 87_995
+Tape copies: 0
+Elapsed time: 45.26997685432434
+0^inf 1^1 (76) G> 358^1 374^1 395^1 337^1 326^1 239^1 60^1 258^1 30^1 23^1 51^1 61^1 44^1 0^inf
+Num Nonzeros: 15
+Span: 15
+
+         Steps:                     Times Applied:
+Total:   1_658_329                          776000
+Outer:   N/A                                776000
+Prover:  N/A                                     0
+Macro:   1_648_159                          771170
+Chain:   10_170                               4830
+Rule:    0                                       0
+Rules proven: 0
+Iterated rules proven: 0
+Collatz rules: 0
+Failed proofs: 0
+Prover num past configs: 75_993
+Tape copies: 0
+Elapsed time: 60.28454947471619
+0^inf 1^1 <B (0) 107^1 171^1 452^1 414^1 290^1 238^1 90^1 239^1 59^1 62^1 2^1 32^1 30^1 0^inf
+Num Nonzeros: 14
+Span: 15
+
+         Steps:                     Times Applied:
+Total:   2_064_165                          966000
+Outer:   N/A                                966000
+Prover:  N/A                                     0
+Macro:   2_051_556                          960003
+Chain:   12_609                               5997
+Rule:    0                                       0
+Rules proven: 0
+Iterated rules proven: 0
+Collatz rules: 0
+Failed proofs: 0
+Prover num past configs: 65_991
+Tape copies: 0
+Elapsed time: 75.29068779945374
+0^inf 1^1 <B (3) 180^1 276^1 258^1 8^1 230^1 259^1 196^1 494^1 25^1 59^1 64^1 30^1 25^1 44^1 0^inf
+Num Nonzeros: 16
+Span: 16
