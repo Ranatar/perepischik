@@ -16,7 +16,7 @@ int main(int argc,char**argv){
   cid(0); long long s,c,side,ns,nc;
   while(fscanf(f,"%lld %lld %lld %lld %lld",&s,&c,&side,&ns,&nc)==5){ int b=cid(c); TS[s][b]=side; TN[s][b]=ns; TC[s][b]=cid(nc); }
   int L=1<<12, O=8; int*tp=calloc(L,sizeof(int)); int k=O, q=150;
-  for(long long n=0;n<T1;n++){ int b=tp[k];
+  for(long long n=0;n<T1;n++){ if(n==T0){ fprintf(stderr,"tape"); for(int x=0;x<40;x++) fprintf(stderr," %lld",cv[tp[x]]); fprintf(stderr,"\n"); } int b=tp[k];
     if(TS[q][b]<0){ fprintf(stderr,"нет перехода s=%d c=%lld n=%lld\n",q,cv[b],n); return 1; }
     int sd=TS[q][b]; tp[k]=TC[q][b]; q=TN[q][b];
     if(n>=T0 && (sd? k+1 : k)>=XMIN) printf("%d %d\n", sd? k+1 : k, q);   /* ребро (k|k+1) обозначаем k+1, (k-1|k) — k */
