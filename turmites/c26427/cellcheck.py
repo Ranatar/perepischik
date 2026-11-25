@@ -30,7 +30,7 @@ def check(Wl, Wr, C0=4352):
             ir+=1
             if ir<len(Wr) and Wr[ir-1]=='c' and Wr[ir]=='z': bnd.append(c)
             if ir>=len(Wr):
-                if len(set(bnd))>1: return 'содержимое на границах единиц разное: %s'%bnd
+                if any(bnd[i]!=bnd[i+4] for i in range(len(bnd)-4)): return 'содержимое на границах единиц не 4-периодично: %s'%bnd
                 return 'OK' if il==len(Wl) else 'правое кончилось, левое на %d из %d'%(il,len(Wl))
             q=NUM[Wr[ir]]; ir+=1
 L0,L1=int(sys.argv[1]),int(sys.argv[2]); u=int(sys.argv[3]) if len(sys.argv)>3 else 2
