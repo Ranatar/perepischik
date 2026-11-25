@@ -33,9 +33,9 @@ void oracle(int s,int b){ long long c=cv[b]; int r=s/(NT*12), t=(s/12)%NT, e=s%1
    ./synth T0 S n NSTEPS DIR [m] : источник шлёт сегменты A (a^n c) и AB ((ab)^n c); по ответу на c:
    y — тот же вид, z — сменить вид, w (в A) — "b b" и снова A. m>0: длины сегментов чередуются n, n+m.
    Пишет слово каждого ребра (x-1|x) в DIR/eXX.txt (a=147 b=150 c=219 w=27 x=60 y=99 z=132). */
-FILE*FO[1<<16];
+FILE*FO[1<<16]; long long CN[1<<16],CC[1<<16],CA[1<<16],CB[1<<16]; int everc[1<<16];
 char L(int q){ return q==147?'a':q==150?'b':q==219?'c':q==27?'w':q==60?'x':q==99?'y':q==132?'z':'?'; }
-int main(int argc,char**argv){ long long T0=atoll(argv[1]); int S=atoi(argv[2]), n=atoi(argv[3]); long long NST=atoll(argv[4]); const char*D=argv[5]; int mm=argc>6?atoi(argv[6]):0;
+int main(int argc,char**argv){ long long T0=atoll(argv[1]); int S=atoi(argv[2]), n=atoi(argv[3]); long long NST=atoll(argv[4]); const char*D=argv[5]; int mm=argc>6?atoi(argv[6]):0; int EM=argc>7?atoi(argv[7]):19; for(int f=0;f<EM;f++) everc[f]=1;
   setup(); decode(26427); cid(0);
   TS=malloc(sizeof(int)*(size_t)NS*MC); TN=malloc(sizeof(int)*(size_t)NS*MC); TC=malloc(sizeof(int)*(size_t)NS*MC);
   memset(TS,0xff,sizeof(int)*(size_t)NS*MC);
@@ -43,7 +43,9 @@ int main(int argc,char**argv){ long long T0=atoll(argv[1]); int S=atoi(argv[2]),
   /* источник */ int mode=1 /*0=A 1=AB*/, pos=0, len=n, segno=0, bb=0, after=1 /* ждём ответа на c */; long long bad=0, nsrc=0;
   for(long long t=0;t<T0+NST;t++){ int b=tp[k]; int idx=q*MC+b; if(TS[idx]<0) oracle(q,b);
     int sd=TS[idx]; tp[k]=TC[idx]; q=TN[idx]; int e=sd?k+1:k;
-    if(t>=T0 && e>=S){ if(!FO[e]){char nm[300]; sprintf(nm,"%s/e%02d.txt",D,e); FO[e]=fopen(nm,"w");} fputc(L(q),FO[e]); }
+    if(t>=T0 && e>=S){ if(D[0]!='-'){ if(!FO[e]){char nm[300]; sprintf(nm,"%s/e%02d.txt",D,e); FO[e]=fopen(nm,"w");} fputc(L(q),FO[e]); }
+      CN[e]++; if(q==219)CC[e]++; if(q==147)CA[e]++; if(q==150)CB[e]++;
+      if(q==219 && sd && !everc[e]){ everc[e]=1; printf("EPOCH t=%lld entry=%d\n",t,e); for(int f=S;f<=e+12&&f<(1<<16);f++) if(CN[f]) printf(" %d len %lld c %lld a %lld b %lld\n",f,CN[f],CC[f],CA[f],CB[f]); fflush(stdout); memset(CN,0,sizeof CN); memset(CC,0,sizeof CC); memset(CA,0,sizeof CA); memset(CB,0,sizeof CB);} }
     k+= sd?1:-1;
     if(t>=T0 && k==S-1){ /* ответ пришёл в источник: q — ответ; решаем следующую букву */
       char r=L(q); int nq;
@@ -58,7 +60,7 @@ int main(int argc,char**argv){ long long T0=atoll(argv[1]); int S=atoi(argv[2]),
       }
       if(!bb && !after){ if(nq==219) after=1; else pos++; }
       emit:
-      nsrc++; q=nq; if(FO[S]) fputc(L(q),FO[S]); k=S; } }
+      nsrc++; q=nq; if(FO[S]) fputc(L(q),FO[S]); CN[S]++; if(q==219)CC[S]++; if(q==147)CA[S]++; if(q==150)CB[S]++; k=S; } }
   for(int i=0;i<(1<<16);i++) if(FO[i]) fclose(FO[i]);
   int hi=Lt-1; while(hi>0&&tp[hi]==0)hi--;
   fprintf(stderr,"src %lld bad %lld hi %d\n",nsrc,bad,hi); return 0; }
