@@ -21,7 +21,7 @@ def top(Y,t):
     out='y'; s,ph=A(Y+1,ph); out+=s+'cwbxbz'; s,ph=A(Y,ph); out+=s+'cy'; s,ph=A(Y+1,ph); out+=s+'cz'
     return out+'axbx'*Y+'cy'+'axbx'*(Y+1)+'c'
 def entry(E):
-    X0=Ys[E]+1; X1=Ys[E+1]+1; s,_=A(X1-X0//4-1,(X0//4)%2); return s+'c'
+    Y0=Ys[E]; Y1=Ys[E+1]; s,_=A(Y1-Y0//4,(Y0//4)%2); return s+'c'   # 20-е: по Y (не X)
 def run(Wl,Wr,c0,q0=None):
     """q0=None: первый вход — Wr[0] (справа); иначе q0 приходит слева (вне слов). Возврат (итог, содержимое)."""
     c=c0; il=0

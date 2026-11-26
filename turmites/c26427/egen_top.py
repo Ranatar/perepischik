@@ -11,10 +11,10 @@ def chk(name,g,e):
     tot+=1; ok+= g==w
     if g!=w: print('  ',name,'e%d нет'%e, len(g), len(w), g[:16], w[:16])
 s,_=A(L,L%2); chk('верх', 'y'+s+'cz'+'axbx'*L+'cy'+'axbx'*L+'c', top)
-s,_=A(X1-X0//4-1, (X0//4)%2); chk('вход', s+'c', top+1)
+s,_=A((X1-1)-(X0-1)//4, ((X0-1)//4)%2); chk('вход', s+'c', top+1)
 m=1
 while True:
-    n=X1//4**m - X0//4**(m+1)
-    if n==0 and X1//4**m==0: break
-    s,_=A(n,(X0//4**(m+1))%2); chk('хвост%d'%m, s, top+1+m); m+=1
+    n=(X1-1)//4**m - (X0-1)//4**(m+1)
+    if n==0 and (X1-1)//4**m==0: break
+    s,_=A(n,((X0-1)//4**(m+1))%2); chk('хвост%d'%m, s, top+1+m); m+=1
 print('эпоха',E,'верх/вход/хвост: совпало',ok,'из',tot)
