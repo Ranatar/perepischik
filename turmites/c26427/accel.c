@@ -57,7 +57,7 @@ char nextch(void){ for(;;){ if(ti>=ntk){ ti=0; tj=0; ph=0; units++; }
     if(k->kind==2){ if(tj>=4*k->n){ ti++; tj=0; continue; } ll j=(tj++)%4; return "axbx"[j]; } } }
 char LT(int q){ return q==147?'a':q==150?'b':q==219?'c':q==27?'w':q==60?'x':q==99?'y':q==132?'z':'?'; }
 int QQ(char c){ return c=='a'?147:c=='b'?150:c=='c'?219:0; }
-int main(int argc,char**argv){ int E0=argc>1?atoi(argv[1]):11, E1=argc>2?atoi(argv[2]):19;
+FILE*FO[64]; int main(int argc,char**argv){ int E0=argc>1?atoi(argv[1]):11, E1=argc>2?atoi(argv[2]):19; int DE=getenv("DUMPE")?atoi(getenv("DUMPE")):-1; const char*DD=getenv("DUMPD");
   Ys[3]=2; Ys[4]=5; for(int k=5;k<80;k++){ ll Y=Ys[k-1]; Ys[k]= typ(Y)==6? 3*Y+2 : (5*Y)/2; }
   setup(); decode(26427); cid(0);
   TS=malloc(sizeof(int)*(size_t)NS*MC); TN=malloc(sizeof(int)*(size_t)NS*MC); TC=malloc(sizeof(int)*(size_t)NS*MC);
@@ -74,9 +74,10 @@ int main(int argc,char**argv){ int E0=argc>1?atoi(argv[1]):11, E1=argc>2?atoi(ar
     ll n=0, bad=0; int done=0;
     while(!done){ int b=tp[k]; int idx=q*MC+b; if(TS[idx]<0) oracle(q,b);
       int sd=TS[idx]; tp[k]=TC[idx]; q=TN[idx]; int e=sd?k+1:k; k+= sd?1:-1; n++;
+      if(E==DE && e>=S && e<64){ if(!FO[e]){char nm[300]; sprintf(nm,"%s/e%02d.txt",DD,e); FO[e]=fopen(nm,"w");} fputc(LT(q),FO[e]); }
       if(q==219 && sd && e==E+8){ done=1; break; }
       if(k==S-1){ char exp=nextch(); if(LT(q)!=exp){ bad++; if(bad<5) printf("  расхождение у источника: пришло %c, ждали %c (n=%lld)\n",LT(q),exp,n); }
-        char em=nextch(); q=QQ(em); if(!q){ printf("шаблон: ожидалась буква вправо, а %c\n",em); return 1; } if(em=='c') csrc++; k=S; n++; } }
+        char em=nextch(); q=QQ(em); if(E==DE){ if(!FO[S]){char nm[300]; sprintf(nm,"%s/e%02d.txt",DD,S); FO[S]=fopen(nm,"w");} fputc(em,FO[S]); } if(!q){ printf("шаблон: ожидалась буква вправо, а %c\n",em); return 1; } if(em=='c') csrc++; k=S; n++; } }
     /* нижние рёбра */
     ll Ue=csrc, bottom=0; /* Ue = число c на ребре e+1 */
     for(int e=S-1;e>=10;e--){ ll L=Ys[e-7]; int te= e==10?4:typ(L); bottom += Ue*(te==4? 12*L+8 : 16*L+24); Ue*=te; }
@@ -86,4 +87,5 @@ int main(int argc,char**argv){ int E0=argc>1?atoi(argv[1]):11, E1=argc>2?atoi(ar
     printf("E=%d Y_E=%lld x%d | S=%d L=%lld x%d единиц %lld (на границе %d) bad %lld | длина %lld конец t=%lld | клетки S..S+6:",
       E,Ys[E],typ(Ys[E]),S,Lx,tx,units+(unitb?1:0),unitb,bad,len,tnext);
     for(int x=S;x<=S+6;x++) printf(" %lld",cv[tp[x]]); printf("%s\n", cv[tp[S]]==4352?"":"  !!S не 4352"); fflush(stdout);
+    if(E==DE){ for(int i=0;i<64;i++) if(FO[i]){fclose(FO[i]);FO[i]=0;} if(E1==DE+1) return 0; }
     tstart=tnext; } return 0; }
