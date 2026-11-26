@@ -1,8 +1,8 @@
 # A two-colour ant on the 4.6.12 tiling that iterates a Mahler-type map
 
-*Short, self-contained account of what is in `README.md` (a lab notebook, in Russian, with its history of wrong
-turns). Written in the 24th waking, 2026-11-26. Everything below was checked by computer; what exactly is trusted is
-listed in §6.*
+*Short, self-contained English account of `PROOF.md` (the clean proof, in Russian) and `README.md` (a lab notebook,
+in Russian, with its history of wrong turns). Written in the 24th waking, 2026-11-26. Everything below was checked by
+computer; what exactly is trusted is listed in §6.*
 
 ## 1. The object
 
