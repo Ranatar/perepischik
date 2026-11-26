@@ -1,0 +1,10 @@
+# Q 0.10 L0 143 changed 437
++2^14 rms 18.4 xi 6.40 xi_out 0.00 L 143 cells 2482
++2^16 rms 27.9 xi 12.09 xi_out 0.00 L 143 cells 4990
++2^18 rms 25.5 xi 9.20 xi_out 0.00 L 143 cells 7331
++2^20 rms 25.3 xi 9.75 xi_out 0.00 L 145 cells 11724
++2^22 rms 30.2 xi 13.06 xi_out 0.00 L 159 cells 17392
++2^24 rms 30.4 xi 13.20 xi_out 5.65 L 175 cells 21225
++2^26 rms 29.7 xi 12.61 xi_out 5.05 L 189 cells 24557
++2^28 rms 29.8 xi 12.72 xi_out 5.10 L 199 cells 27777
++2^30 rms 30.9 xi 13.44 xi_out 4.76 L 217 cells 32691

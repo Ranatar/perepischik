@@ -29,5 +29,6 @@ int main(int c,char**a){int r=atoi(a[1]);long T0=atol(a[3]);double Q=atof(a[4]);
    if(!(t&(t-1))&&__builtin_ctzl(t)>=14&&!(__builtin_ctzl(t)&1)){
      double S=0,Sx=0,Sy=0,Sxx=0,Sxy=0; for(int k=10;k<=L0/2-10;k++)if(occ[k]>0){double X=k+0.5,Y=log(occ[k]/(2*M_PI*X));S++;Sx+=X;Sy+=Y;Sxx+=X*X;Sxy+=X*Y;}
      double sl=(S*Sxy-Sx*Sy)/(S*Sxx-Sx*Sx);
-     printf("+2^%d rms %.1f xi %.2f L %d cells %ld\n",__builtin_ctzl(t),sqrt(s2/n2),-1/sl,x1-x0,nd); fflush(stdout); for(int k=0;k<N;k++)occ[k]=0; s2=0;n2=0;nd=0;win++;}
+     double xo=0; {int r0=L0/2+4, r1=(x1-x0)/2-8; double S2=0,X2=0,Y2=0,XX=0,XY=0; for(int k=r0;k<=r1;k++)if(occ[k]>0){double X=k+0.5,Y=log(occ[k]/(2*M_PI*X));S2++;X2+=X;Y2+=Y;XX+=X*X;XY+=X*Y;} if(S2>3)xo=-(S2*XX-X2*X2)/(S2*XY-X2*Y2);}
+     printf("+2^%d rms %.1f xi %.2f xi_out %.2f L %d cells %ld\n",__builtin_ctzl(t),sqrt(s2/n2),-1/sl,xo,x1-x0,nd); fflush(stdout); for(int k=0;k<N;k++)occ[k]=0; s2=0;n2=0;nd=0;win++;}
  }}
