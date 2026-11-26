@@ -33,6 +33,8 @@ int main(int c,char**a){int r=atoi(a[1]);double R=atof(a[3]);int K=atoi(a[4]); s
      // xi: МНК log(occ/(2 pi r)) на r 4..R-4
      double S=0,Sx=0,Sy=0,Sxx=0,Sxy=0; for(int k=4;k<=R-4;k++)if(occ[k]>0){double X=k+0.5,Y=log(occ[k]/(2*M_PI*X));S++;Sx+=X;Sy+=Y;Sxx+=X*X;Sxy+=X*Y;}
      double sl=(S*Sxy-Sx*Sy)/(S*Sxx-Sx*Sx);
+     double xo=0; if(getenv("OUTFIT")){int r1=(int)rmax-atoi(getenv("OUTFIT")); S=Sx=Sy=Sxx=Sxy=0; for(int k=R+6;k<=r1;k++)if(occ[k]>0){double X=k+0.5,Y=log(occ[k]/(2*M_PI*X));S++;Sx+=X;Sy+=Y;Sxx+=X*X;Sxy+=X*Y;} xo=-(S*Sxx-Sx*Sx)/(S*Sxy-Sx*Sy);}
+     if(getenv("OUTFIT"))printf("[xi_out %.2f] ",xo);
      // Mr по кольцам 0-8,8-16,...
      double mr[16]={0},mn[16]={0}; for(int j=cy-R-40;j<=cy+R+40;j++)for(int i=cx-R-40;i<=cx+R+40;i++){double dx=i-cx,dy=j-cy,r2=hypot(dx,dy);int kk=(int)(r2/8);if(kk>=16||r2<1)continue;
        double vv=g[(long)j*N+i],sx=(i&1)?1:-1,sy=(j&1)?1:-1; mr[kk]+=2*vv*(-sx*dx/r2+sy*dy/r2); mn[kk]++;}
