@@ -123,7 +123,7 @@ followed by ×6.
 
 Both branches preserve Haar measure on ℤ₂ (⌊5Y/2⌋ is 2-to-1 and drops the lowest bit; 3Y+2 is a bijection). Under a
 uniform Y the type after each ×4 step is a fresh fair coin, so P(×6 | ×4) = 1/2 and the density of ×6 is 1/3.
-Empirically, on 2·10⁴ steps from Y₆ = 38: 0.502. If the orbit of 38 is "typical" in this sense, the time per epoch grows
+Empirically, on 10⁶ epochs from Y₆ = 38: 333 325 of type ×6 (deviation −8.3 from n/3, i.e. 0.03σ in the coin model), and Good's serial test on the coins up to 12-grams looks like random controls (`mahler/`). If the orbit of 38 is "typical" in this sense, the time per epoch grows
 on average by 4^{2/3}·6^{1/3} = 2^{2.195} and the tape by ≈ 0.777 cells per doubling of time. **Whether it is typical is
 an open problem of the same kind as Mahler's 3/2 problem** (distribution of ⌊ξ(3/2)^n⌋ mod 2): the exact asymptotic
 growth of 26427 is not known and probably cannot be proved with current tools. In this respect it resembles the
