@@ -69,7 +69,7 @@ FILE*FO[64]; int main(int argc,char**argv){ int E0=argc>1?atoi(argv[1]):11, E1=a
     int sd=TS[idx]; tp[k]=TC[idx]; q=TN[idx]; int e=sd?k+1:k; k+= sd?1:-1;
     if(q==219 && sd && e==E0+7) break; }
   ll tstart=t+1; /* шаг с ответом 99 — начало эпохи E0 */
-  printf("E0=%d начало t=%lld\n",E0,tstart); fflush(stdout);
+  printf("E0=%d начало t=%lld\n",E0,tstart); printf("лента:"); for(int x=0;x<=E0+14;x++) printf(" %d:%lld",x,cv[tp[x]]); printf("  головка %d q %d\n",k,q); fflush(stdout);
   for(int E=E0; E<E1; E++){ int S=E+5; ll Lx=Ys[S-7]; int tx=typ(Lx); mkunit(Lx,tx); units=0; csrc=0;
     ll n=0, bad=0; int done=0;
     while(!done){ int b=tp[k]; int idx=q*MC+b; if(TS[idx]<0) oracle(q,b);
