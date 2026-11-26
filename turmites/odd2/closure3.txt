@@ -1,0 +1,4 @@
+эмпирических без точного: 78  доказано с памятью разворота: 26
+виды: Counter({'loop': 10, 'highway': 8, 'ordered': 5, 'chaotic': 3})
+хаос: [6985, 7555, 2965]
+не доказано: [(10, 'loop'), (12, 'loop'), (266, 'loop'), (268, 'loop'), (523, 'highway'), (524, 'loop'), (526, 'highway'), (587, 'ordered'), (683, 'loop'), (741, 'highway'), (763, 'ordered'), (780, 'loop'), (781, 'highway'), (933, 'highway'), (997, 'ordered'), (1071, 'loop'), (2569, 'loop'), (2575, 'loop'), (2805, 'loop'), (3219, 'loop'), (3253, 'loop'), (3255, 'loop'), (5015, 'ordered'), (6735, 'loop'), (6901, 'loop'), (7061, 'ordered'), (7209, 'loop'), (7215, 'loop'), (7243, 'loop'), (7571, 'ordered'), (9277, 'highway'), (9647, 'highway'), (9997, 'highway'), (11413, 'loop'), (11415, 'loop'), (11447, 'counter'), (11785, 'loop'), (11787, 'loop'), (11925, 'loop'), (12106, 'highway')]
