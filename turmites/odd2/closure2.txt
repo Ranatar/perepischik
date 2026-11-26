@@ -1,0 +1,31 @@
+axis                 counter   5
+axis                 highway   13
+axis                 loop      8
+axis                 ordered   20
+sign                 counter   1
+sign                 ordered   1
+sign+along           chaotic   5
+sign+along           counter   1
+sign+along           highway   5
+sign+along           loop      5
+sign+along           ordered   6
+sign+yp              chaotic   2
+sign+yp              highway   1
+sign+yp              loop      5
+t                    chaotic   31
+t                    counter   15
+t                    double    4
+t                    highway   53
+t                    loop      147
+t                    ordered   44
+t+axis               chaotic   29
+t+axis               highway   34
+t+axis               loop      90
+t+axis               ordered   24
+t+sign               highway   1
+t+sign               loop      2
+t+sign               ordered   5
+chaotic t+axis [45, 387, 1475, 2707, 2775, 2857, 2940, 2963, 2967, 2973, 3011, 3017, 5417, 6697, 6701, 7017, 7043, 7047, 19155, 19240, 19256, 19260, 19331, 23145, 23336, 41261, 41373, 42105, 42281]
+chaotic t [923, 925, 941, 1001, 1003, 1017, 1019, 1021, 1471, 5003, 5033, 5515, 8591, 8603, 8623, 8651, 8699, 8701, 9611, 10127, 10153, 12687, 13709, 13711, 13769, 13801, 14221, 14223, 14281, 14313, 17321]
+chaotic sign+along [8811, 9067, 12215, 16234, 16295]
+chaotic sign+yp [42559, 42991]
