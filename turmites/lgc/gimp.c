@@ -6,7 +6,7 @@
 #include <stdint.h>
 #include <math.h>
 #define N 4096
-static uint8_t g[(long)N*N], ld[(long)N*N]; static double occ[N];
+static uint8_t g[(long)N*N], ld[(long)N*N]; static double occ[N]; static uint32_t cnt[(long)N*N];
 static const int DX[4]={0,1,0,-1}, DY[4]={-1,0,1,0};
 static uint64_t st=0x2545F4914F6CDD1DULL; static double rnd(){st^=st<<13;st^=st>>7;st^=st<<17;return (st>>11)*(1.0/9007199254740992.0);}
 int main(int c,char**a){int r=atoi(a[1]);long T0=atol(a[2]);double Q=atof(a[3]);int K=atoi(a[4]); st^=atoll(a[5])*0x9E3779B97F4A7C15ULL;
@@ -23,7 +23,7 @@ int main(int c,char**a){int r=atoi(a[1]);long T0=atol(a[2]);double Q=atof(a[3]);
    int cand[4],nc=0; for(int k=0;k<4;k++){if(W[i%10][j%10][k]<0)continue; double o2=(DX[k]*dx+DY[k]*dy)/rr; if(Q<0?o2>0.3:o2<-0.3)cand[nc++]=k;}
    if(!nc)continue; int k=cand[(int)(rnd()*nc)]; if(g[p]!=W[i%10][j%10][k]){g[p]=W[i%10][j%10][k];nch++;} ld[p]=k;}
  printf("# %d Q %.2f L0 %d conflicts %ld changed %ld\n",r,Q,L0,conf,nch); double s2=0; long n2=0;
- for(long t=1;t<=(1L<<K);t++){long p=(long)y*N+x; double rr=hypot(x-cx,y-cy); occ[(int)rr]+=1; s2+=rr*rr;n2++;
+ for(long t=1;t<=(1L<<K);t++){long p=(long)y*N+x; double rr=hypot(x-cx,y-cy); occ[(int)rr]+=1; s2+=rr*rr;n2++; if(cnt[p]<4000000000u)cnt[p]++;
    int e=s*2+g[p];g[p]=wc[e];d=(d+tn[e])&3;s=ns[e];x+=DX[d];y+=DY[d];
    if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
    if(x<2||y<2||x>N-3||y>N-3){printf("край на %ld\n",t);break;}
@@ -31,4 +31,9 @@ int main(int c,char**a){int r=atoi(a[1]);long T0=atol(a[2]);double Q=atof(a[3]);
      double S=0,Sx=0,Sy=0,Sxx=0,Sxy=0; for(int k=10;k<=L0/2-10;k++)if(occ[k]>0){double X=k+0.5,Y=log(occ[k]/(2*M_PI*X));S++;Sx+=X;Sy+=Y;Sxx+=X*X;Sxy+=X*Y;}
      double sl=(S*Sxy-Sx*Sy)/(S*Sxx-Sx*Sx);
      printf("+2^%d rms %.1f xi %.2f L %d\n",__builtin_ctzl(t),sqrt(s2/n2),-1/sl,x1-x0); fflush(stdout); for(int k=0;k<N;k++)occ[k]=0; s2=0;n2=0;}
- }}
+ } if(getenv("DUMPF")){FILE*f=fopen(getenv("DUMPF"),"wb"); int W=x1-x0+9,H=y1-y0+9; fprintf(f,"P6 %d %d 255\n",W,H);
+  double mx=0; for(int j=y0;j<=y1;j++)for(int i=x0;i<=x1;i++){double v=log1p(cnt[(long)j*N+i]); if(v>mx)mx=v;}
+  for(int j=y0-4;j<=y1+4;j++)for(int i=x0-4;i<=x1+4;i++){long p=(long)j*N+i; double v=cnt[p]?log1p(cnt[p])/mx:0; int gg=g[p]?60:0;
+    int R=(int)(255*fmin(1,1.5*v)), G=(int)(255*fmax(0,1.5*v-0.5)), B=gg+(int)(120*v); if(!cnt[p]){R=G=gg;B=gg;} if(!v&&!g[p]&&ld[p]==255){R=G=B=255;}
+    fputc(R>255?255:R,f);fputc(G>255?255:G,f);fputc(B>255?255:B,f);} fclose(f);}
+}
