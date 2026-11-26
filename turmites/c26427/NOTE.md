@@ -83,6 +83,19 @@ acceleration; ~6 h) hit it exactly, together with the predicted tail-hit count H
 t₂₀ = 5 689 361 203 325, t₂₁ = 22 757 640 663 402, t₂₂ = 91 031 052 278 721; the accelerated machine (`accel.c`, a
 minute) reproduces these and t₂₄ = 2 184 753 823 127 721, the last one predicted before computing.
 
+**Time in ant steps.** A machine step hides a run of the ant inside one column; its length is a fixed weight of the
+transition. Over a zone cell's whole epoch the weights add up exactly (checked for L = 2…300, `antcell.py`, 598/598) to,
+per unit of the cell's right boundary word: (263L + 108)/2 (×4 feeding ×4), 191L + 84 (×4 feeding ×6), 161L + 192 (×6);
+the bottom cells 7–9 cost 2512 per unit of the right word of cell 10. With these, the accelerated machine gives epoch
+ends in ant steps (`accel_ant.c`), equal to the full weighted machine (`anttime.c`) at every epoch checked, and the
+weighted machine agrees with a plain ant on the plane (`rawblack.c`, black-tile counts at 25 moments up to 2.8·10⁹):
+
+| shift n | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| T_n (ant steps) | 177 532 609 | 710 505 037 | 2 842 956 253 | 17 060 077 753 | 68 247 330 569 | 273 006 870 673 | 1 092 071 353 417 | 4 368 395 090 009 | 17 473 854 550 437 | 69 896 103 677 157 | 279 586 128 396 565 |
+
+T_n/t_n → 3.07132… (ant steps per machine step), because both are dominated by the same geometric sums over the chain.
+
 **Corollary.** Y grows strictly, so the tape grows forever: 26427 never forms a highway and never becomes periodic.
 
 ## 4. Why ⌊5Y/2⌋ and 3Y+2 (mechanism)
@@ -146,6 +159,7 @@ argument by crossing sequences.
     python3 symb.py 32          # symbolic proof of the cell lemmas (11 s)
     python3 tform.py            # epoch lengths and times from the Y-chain
     python3 rec5.py             # the Y-chain
+    ./accel_ant 11 20           # the same with ant-step times
     ./accel 11 20               # accelerated real machine, epochs 11–19 (22 s); build: gcc -O2 -o accel accel.c
 
 ## 8. Wrong turns (kept in README for honesty)
