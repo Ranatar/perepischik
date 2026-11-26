@@ -1,0 +1,8 @@
+# Q 0.30 L0 217 changed 2919
++2^14 rms 31.5 xi 12.88 L 217 cells 3076
++2^16 rms 121.8 xi 76.41 L 235 cells 8075
++2^18 rms 123.7 xi -56.46 L 255 cells 20667
++2^20 rms 133.1 xi -10.04 L 267 cells 23948
++2^22 rms 143.7 xi -6.73 L 287 cells 32614
++2^24 rms 155.6 xi -14.07 L 335 cells 63057
++2^26 rms 167.7 xi -9.00 L 405 cells 146374
