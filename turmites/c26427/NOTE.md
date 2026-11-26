@@ -86,7 +86,8 @@ minute) reproduces these and t₂₄ = 2 184 753 823 127 721, the last one predi
 **Time in ant steps.** A machine step hides a run of the ant inside one column; its length is a fixed weight of the
 transition. Over a zone cell's whole epoch the weights add up exactly (checked for L = 2…300, `antcell.py`, 598/598) to,
 per unit of the cell's right boundary word: (263L + 108)/2 (×4 feeding ×4), 191L + 84 (×4 feeding ×6), 161L + 192 (×6);
-the bottom cells 7–9 cost 2512 per unit of the right word of cell 10. With these, the accelerated machine gives epoch
+the bottom cells 7–9 cost 2512 per unit of the right word of cell 10. The zone formulas are proved for all L by the symbolic run carrying the weight as an affine quantity (`symbw.py`, 128/128).
+With these, the accelerated machine gives epoch
 ends in ant steps (`accel_ant.c`), equal to the full weighted machine (`anttime.c`) at every epoch checked, and the
 weighted machine agrees with a plain ant on the plane (`rawblack.c`, black-tile counts at 25 moments up to 2.8·10⁹):
 
