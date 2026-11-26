@@ -1,0 +1,11 @@
+2^14 tiles 1194 rmax 57 xi 15.63 inner-half-share 0.768
+2^15 tiles 2487 rmax 89 xi 45.04 inner-half-share 0.743
+2^16 tiles 3656 rmax 98 xi 25.31 inner-half-share 0.781
+2^17 tiles 6620 rmax 119 xi 31.25 inner-half-share 0.678
+2^18 tiles 9440 rmax 139 xi 62.59 inner-half-share 0.635
+2^19 tiles 15430 rmax 185 xi 77.91 inner-half-share 0.697
+2^20 tiles 30941 rmax 278 xi 121.24 inner-half-share 0.765
+2^21 tiles 51916 rmax 361 xi 161.38 inner-half-share 0.793
+2^22 tiles 83900 rmax 495 xi 115.66 inner-half-share 0.885
+2^23 tiles 137015 rmax 655 xi 134.90 inner-half-share 0.914
+2^24 tiles 218511 rmax 858 xi 140.47 inner-half-share 0.947
