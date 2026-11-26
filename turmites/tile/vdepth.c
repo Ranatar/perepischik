@@ -26,4 +26,6 @@ int main(int argc,char**argv){ setup(); long long code=atoll(argv[1]); int e=ato
   double F[200]={0},B[200]={0},C[200]={0},occ[200]={0}; long tot=0;
   for(long long k=0;k<W;k++){int d=pd[k]; if(d<0)continue; occ[d]++; tot++; if(k<LAG||k+LAG>=W)continue; if(pd[k+LAG]<0||pd[k-LAG]<0)continue; F[d]+=pd[k+LAG]-d; B[d]+=pd[k-LAG]-d; C[d]++;}
   printf("# %lld maxdepth %d lag %d\n",code,maxd,LAG);
+  if(getenv("BLK")){ static double bk[200][NT],bn[200][NT]; for(size_t p=0;p<NN;p++)if((f[p]&2)&&dep[p]>=0&&dep[p]<200){int tt=p%NT; bk[dep[p]][tt]+=f[p]&1; bn[dep[p]][tt]++;}
+    for(int d=1;d<=maxd&&d<200;d++){printf("blk depth %2d:",d); for(int tt=0;tt<NT;tt++)printf(" %.2f",bn[d][tt]?bk[d][tt]/bn[d][tt]:-1); printf("\n");} }
   for(int d=0;d<=maxd&&d<200;d++)if(C[d]>100)printf("depth %3d tiles %5ld time/tile %.2e fwd %+.2f bwd %+.2f\n",d,cnt[d],occ[d]/tot/cnt[d],F[d]/C[d],B[d]/C[d]); }
