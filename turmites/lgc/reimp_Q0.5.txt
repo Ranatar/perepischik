@@ -1,0 +1,7 @@
+# Q 0.50 L0 143 changed 2245
++2^14 rms 41.8 xi 80.31 L 143 cells 5104
++2^16 rms 51.7 xi -19.73 L 149 cells 10387
++2^18 rms 58.6 xi -31.96 L 167 cells 15765
++2^20 rms 58.5 xi -15.39 L 177 cells 20617
++2^22 rms 57.8 xi -19.90 L 191 cells 25988
++2^24 rms 57.9 xi -18.58 L 209 cells 30776
