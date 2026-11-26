@@ -95,6 +95,7 @@ weighted machine agrees with a plain ant on the plane (`rawblack.c`, black-tile 
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | T_n (ant steps) | 177 532 609 | 710 505 037 | 2 842 956 253 | 17 060 077 753 | 68 247 330 569 | 273 006 870 673 | 1 092 071 353 417 | 4 368 395 090 009 | 17 473 854 550 437 | 69 896 103 677 157 | 279 586 128 396 565 |
 
+T₁₇ was predicted this way before the full weighted run reached it, and matched exactly.
 T_n/t_n → 3.07132… (ant steps per machine step), because both are dominated by the same geometric sums over the chain.
 
 **Corollary.** Y grows strictly, so the tape grows forever: 26427 never forms a highway and never becomes periodic.
