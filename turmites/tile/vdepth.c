@@ -21,11 +21,13 @@ int main(int argc,char**argv){ setup(); long long code=atoll(argv[1]); int e=ato
   int maxd=0; while(qh<qt){size_t p=q[qh++]; int tt=p%NT; long c2=p/NT; int ii=c2%L,jj=c2/L; for(int s=0;s<SIDES[tt];s++){const int*a=ADJ[tt][s]; int i2=ii+a[1],j2=jj+a[2]; if(i2<1||j2<1||i2>=L-1||j2>=L-1)continue; size_t p2=((size_t)j2*L+i2)*NT+a[0];
       if(dep[p2]<0&&(f[p2]&2)){dep[p2]=dep[p]+1; if(dep[p2]>maxd)maxd=dep[p2]; q[qt++]=p2;}}}
   long cnt[200]={0}; for(size_t p=0;p<NN;p++)if((f[p]&2)&&dep[p]>=0&&dep[p]<200)cnt[dep[p]]++;
-  for(long long n=0;n<W;n++){ size_t p=((size_t)j*L+i)*NT+t; int c=f[p]&1; pd[n]=dep[p];
+  long nflip=0; if(getenv("SKIN")){int D=atoi(getenv("SKIN")); for(size_t p=0;p<NN;p++)if((f[p]&2)&&dep[p]>=(getenv("SKIN0")?atoi(getenv("SKIN0")):1)&&dep[p]<=D&&p%NT<3&&!(f[p]&1)){f[p]|=1;nflip++;}}
+  long newt=0;
+  for(long long n=0;n<W;n++){ size_t p=((size_t)j*L+i)*NT+t; int c=f[p]&1; pd[n]=dep[p]; if(!(f[p]&2)){f[p]|=2;newt++;}
     int ex=(e+OFF[t][c])%SIDES[t]; f[p]^=1; const int*a=ADJ[t][ex]; t=a[0]; i+=a[1]; j+=a[2]; e=a[3]; }
   double F[200]={0},B[200]={0},C[200]={0},occ[200]={0}; long tot=0;
   for(long long k=0;k<W;k++){int d=pd[k]; if(d<0)continue; occ[d]++; tot++; if(k<LAG||k+LAG>=W)continue; if(pd[k+LAG]<0||pd[k-LAG]<0)continue; F[d]+=pd[k+LAG]-d; B[d]+=pd[k-LAG]-d; C[d]++;}
-  printf("# %lld maxdepth %d lag %d\n",code,maxd,LAG);
+  printf("# %lld maxdepth %d lag %d flipped %ld new tiles in window %ld\n",code,maxd,LAG,nflip,newt);
   if(getenv("BLK")){ static double bk[200][NT],bn[200][NT]; for(size_t p=0;p<NN;p++)if((f[p]&2)&&dep[p]>=0&&dep[p]<200){int tt=p%NT; bk[dep[p]][tt]+=f[p]&1; bn[dep[p]][tt]++;}
     for(int d=1;d<=maxd&&d<200;d++){printf("blk depth %2d:",d); for(int tt=0;tt<NT;tt++)printf(" %.2f",bn[d][tt]?bk[d][tt]/bn[d][tt]:-1); printf("\n");} }
   for(int d=0;d<=maxd&&d<200;d++)if(C[d]>100)printf("depth %3d tiles %5ld time/tile %.2e fwd %+.2f bwd %+.2f\n",d,cnt[d],occ[d]/tot/cnt[d],F[d]/C[d],B[d]/C[d]); }
