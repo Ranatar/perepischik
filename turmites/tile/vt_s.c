@@ -90,7 +90,7 @@ int main(int argc,char**argv){
     int lg=atoi(argv[2]),L=atoi(argv[3]),e0=atoi(argv[4]); long long N=1LL<<lg,code; const long long PMAX=200000;
     unsigned char*f=malloc((size_t)L*L*NT); unsigned short*s=malloc((N+1)*2); signed char*mv=malloc((N+1)*2);
     while(scanf("%lld",&code)==1){ decode(code); memset(f,0,(size_t)L*L*NT);
-      int t=0,i=L/2,j=L/2,e=e0; long long n,cells=0,edge=-1; unsigned long long h=1469598103934665603ULL;
+      int t=getenv("VT_T")?atoi(getenv("VT_T")):0,i=L/2,j=L/2,e=e0; long long n,cells=0,edge=-1; unsigned long long h=1469598103934665603ULL;
       for(n=0;n<N;n++){ size_t p=((size_t)j*L+i)*NT+t; int c=f[p]&1; if(!(f[p]&2)){f[p]|=2;cells++;}
         int ex=(e+OFF[t][c])%SIDES[t]; f[p]^=1; s[n]=t|ex<<4|c<<8;
         if(n<100000){h^=s[n];h*=1099511628211ULL;}
