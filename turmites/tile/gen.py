@@ -4,6 +4,27 @@
 import math, sys
 def poly(c, n, R, a0):
     return [(c[0]+R*math.cos(a0+2*math.pi*j/n), c[1]+R*math.sin(a0+2*math.pi*j/n)) for j in range(n)]
+def tri_holes(a1,a2,prim,need):
+    """треугольники — тройки вершин основных многоугольников на взаимном расстоянии 1, по одному на класс сдвига"""
+    r3=math.sqrt(3); V=[]
+    for i in range(-2,3):
+        for j in range(-2,3):
+            for c,n,R,a0 in prim: V+=poly((c[0]+i*a1[0]+j*a2[0],c[1]+i*a1[1]+j*a2[1]),n,R,a0)
+    det=a1[0]*a2[1]-a1[1]*a2[0]; seen=set(); sec=[]
+    near=lambda p,q:abs(math.dist(p,q)-1)<1e-6
+    for x in range(len(V)):
+        for y in range(x+1,len(V)):
+            if not near(V[x],V[y]): continue
+            for z in range(y+1,len(V)):
+                if near(V[x],V[z]) and near(V[y],V[z]):
+                    c=((V[x][0]+V[y][0]+V[z][0])/3,(V[x][1]+V[y][1]+V[z][1])/3)
+                    u=(c[0]*a2[1]-c[1]*a2[0])/det; v=(a1[0]*c[1]-a1[1]*c[0])/det
+                    fu,fv=u-math.floor(u+1e-9),v-math.floor(v+1e-9)
+                    k=(round(fu*1e4)%10000,round(fv*1e4)%10000)
+                    if k in seen: continue
+                    seen.add(k); sec.append(((fu*a1[0]+fv*a2[0],fu*a1[1]+fv*a2[1]),3,1/r3))
+    assert len(sec)==need,len(sec)
+    return sec
 def tiling(name):
     r3=math.sqrt(3); d=math.radians
     if name=='488':
@@ -59,6 +80,14 @@ def tiling(name):
                         seen.add(k); fu,fv=u-math.floor(u+1e-9),v-math.floor(v+1e-9)
                         sec.append(((fu*a1[0]+fv*a2[0],fu*a1[1]+fv*a2[1]),3,1/r3))
         assert len(sec)==8,len(sec)
+    elif name=='33434':  # плосконосый квадратный: два квадрата на ячейку, повёрнуты на ±15°, 4 треугольника
+        a=math.sqrt(2+r3); a1=(a,0); a2=(0,a)
+        prim=[((0,0),4,math.sqrt(2)/2,d(45+15)),((a/2,a/2),4,math.sqrt(2)/2,d(45-15))]
+        sec=tri_holes(a1,a2,prim,4)
+    elif name=='33344':  # удлинённый треугольный: ряд квадратов, ряд треугольников
+        a1=(1,0); a2=(0.5,1+r3/2)
+        prim=[((0,0),4,math.sqrt(2)/2,d(45))]
+        sec=tri_holes(a1,a2,prim,2)
     return a1,a2,prim,sec
 def build(name):
     a1,a2,prim,sec=tiling(name)
