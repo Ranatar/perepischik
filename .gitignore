@@ -83,3 +83,10 @@ turmites/c26427/cellhits
 turmites/c26427/bound_ck
 turmites/tile/ck_kag/
 turmites/c26427/mahler/word_*.txt
+turmites/strip/*
+!turmites/strip/*.c
+!turmites/strip/*.md
+!turmites/strip/*.txt
+turmites/tile/vt33344
+turmites/tile/vt33434
+turmites/tile/kagembed
